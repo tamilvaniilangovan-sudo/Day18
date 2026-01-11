@@ -1,0 +1,47 @@
+1.
+package assignmnt12;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class AssignMouse {
+
+	public static void main(String[] args) {
+    WebDriver driver = new ChromeDriver();
+    driver.get("https://www.hyrtutorials.com/p/html-dropdown-elements-practice.html");
+    driver.manage().window().maximize();
+    WebElement hoverText = driver.findElement(By.xpath("//a[contains(text(),'Tutorials')]"));
+    Actions mouseAction = new Actions(driver);
+    mouseAction.moveToElement(hoverText).perform();
+    WebElement menu = driver.findElement(By.xpath("//a[text()='Java'][1]"));
+    mouseAction.click(menu).perform();
+      
+	}
+
+}
+
+
+2.
+package assignmnt12;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class AssignMouse {
+
+	public static void main(String[] args) {
+    WebDriver driver = new ChromeDriver();
+    driver.manage().window().maximize();
+    driver.get("https://www.qa-practice.com/elements/dragndrop/images");
+    WebElement drag =driver.findElement(By.id("rect-droppable1"));
+    WebElement drop = driver.findElement(By.id("rect-droppable2"));
+    Actions mouseAction = new Actions(driver);
+    mouseAction.dragAndDrop(drag, drop).perform();
+       
+	}
+
+}
